@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Культурно-этнографический комплекс — 3D-макет</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #14181f;
+      color: #f3f5f8;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 12px 18px;
+      background: rgba(20, 24, 31, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header h1 { font-size: 16px; font-weight: 600; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      background: #262e3d;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button:hover { background: #333e52; }
+    model-viewer {
+      flex: 1;
+      width: 100%;
+      background: linear-gradient(180deg, #1d2430 0%, #10141b 100%);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Культурно-этнографический комплекс</h1>
+    <div class="controls">
+      <button id="reset-cam">Сбросить вид</button>
+      <button id="toggle-spin">Автоповорот</button>
+    </div>
+  </header>
+
+  <model-viewer
+    id="viewer"
+    src="./model/complex.glb"
+    alt="3D-модель культурно-этнографического комплекса"
+    camera-controls
+    auto-rotate
+    shadow-intensity="1"
+    environment-image="neutral"
+    touch-action="pan-y">
+  </model-viewer>
+
+  <script>
+    const viewer = document.getElementById('viewer');
+    document.getElementById('reset-cam').addEventListener('click', () => {
+      viewer.cameraOrbit = '0deg 75deg auto';
+      viewer.fieldOfView = 'auto';
+    });
+    document.getElementById('toggle-spin').addEventListener('click', () => {
+      viewer.autoRotate = !viewer.autoRotate;
+    });
+  </script>
+</body>
+</html>
